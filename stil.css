@@ -1,0 +1,39 @@
+:root {
+  --ton: 2;
+  --ana: hsl(var(--ton) 60% 35%);
+  --acik: hsl(var(--ton) 40% 95%);
+  --metin: #1f2933;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: var(--metin);
+  background: var(--acik);
+  margin: 0;
+  line-height: 1.5;
+}
+
+header, main, footer {
+  padding: 1rem 1.5rem;
+}
+
+h1, h2 {
+  color: var(--ana);
+}
+
+a {
+  color: var(--ana);
+}
+
+nav a {
+  margin-right: 1rem;
+}
+
+button {
+  background: var(--ana);
+  color: white;
+  border: 0;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
