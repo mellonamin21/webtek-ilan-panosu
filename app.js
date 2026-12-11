@@ -1,3 +1,4 @@
+import { ilanlariGetir } from "./veri.js";
 // app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
 // Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
 
@@ -126,4 +127,12 @@ $("#ilanlar").addEventListener("click", (olay) => {
 });
 
 sayaciGuncelle();
-baslat();
+async function baslat() {
+  durum("yukleniyor", "İlanlar yükleniyor…");
+  try {
+    ilanlar = await ilanlariGetir(ADRES);
+    suz();
+  } catch (hata) {
+    durum("hata", "İlanlar yüklenemedi: " + hata.message);
+  }
+}
