@@ -8,6 +8,30 @@ const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", si
 
 let ilanlar = [];
 
+// Başvuracaklarım: localStorage'da ilan id'lerinden oluşan bir dizi olarak saklanır.
+function listeyiOku() {
+  try {
+    const kayit = JSON.parse(localStorage.getItem("basvuracaklarim"));
+    return Array.isArray(kayit) ? kayit : [];
+  } catch {
+    return [];
+  }
+}
+
+let basvuracaklarim = listeyiOku();
+
+function listeyiKaydet() {
+  localStorage.setItem("basvuracaklarim", JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
+function dugmeYazisi(id) {
+  return basvuracaklarim.includes(id) ? "Listemden çıkar" : "Listeme ekle";
+}
+
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
@@ -33,7 +57,12 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = "basvur";
+  dugme.textContent = dugmeYazisi(ilan.id);
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
@@ -78,4 +107,23 @@ async function baslat() {
 $("#alan").addEventListener("change", suz);
 $("#arama").addEventListener("input", suz);
 
+// Olay delegasyonu: tek dinleyici #ilanlar üzerinde, tıklanan düğmeyi kendisi bulur.
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const id = Number(dugme.closest(".kart").dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((x) => x !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  dugme.textContent = dugmeYazisi(id);
+  sayaciGuncelle();
+});
+
+sayaciGuncelle();
 baslat();
