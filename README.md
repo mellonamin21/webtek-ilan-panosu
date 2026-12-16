@@ -1,7 +1,7 @@
 # İlan Panosu
 
-**Hazırlayan:** Melike İrem Gevşemez
-**Yayın adresi:** https://mellonamin21.github.io/webtek-ilan-panosu/
+-**Hazırlayan:** Melike İrem Gevşemez
+-**Yayın adresi:** https://mellonamin21.github.io/webtek-ilan-panosu/
 
 Web Teknolojileri dersi dönem ödevi olarak hazırladığım staj ve iş ilanı panosu.
 
