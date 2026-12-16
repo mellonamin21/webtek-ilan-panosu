@@ -11,7 +11,7 @@ Web Teknolojileri dersi dönem ödevi olarak hazırladığım staj ve iş ilanı
 - **Adım 0:** GitHub'da `webtek-ilan-panosu` deposunu açtım, bilgisayarıma klonladım, başlık içeren bir `index.html` gönderip GitHub Pages'i açtım.
 - **Adım 1:** Sayfanın iskeletini `header`, `nav`, `main`, `section` ve `footer` ile kurdum. İlanlar ve başvuru için iki bölüm yaptım.
 - **Adım 2:** Zorunlu alanları olan başvuru formunu yaptım. Telefon için `pattern`, bağlantı için `type="url"` kullandım. `form.js` ile sayfa yenilenmeden "Başvurunuz alındı." mesajı çıkıyor.
-- **Adım 3:** `stil.css` dosyasında `--ton` değişkeniyle ana rengi belirledim, başlık, bağlantı ve düğmelerde kullandım.
+- **Adım 3:** `stil.css` dosyasında `--ton` değişkeniyle ana rengi belirledim. Başlık, bağlantı ve düğmelerde kullandım.
 - **Adım 4:** İlan kartları için `grid` ve `auto-fit` ile duyarlı bir ızgara yaptım. Telefonda tek, geniş ekranda birden fazla sütun oluyor.
 - **Adım 5:** `app.js` ile `ilanlar.json` dosyasını `fetch` ile okuyup kart olarak ekrana bastım. Hata ve JSON okuma boşluklarını doldurdum, iki yeni ilan ekledim.
 - **Adım 6:** Alana göre süzgeç ve pozisyon/firma araması ekledim. İkisi birlikte çalışıyor, sonuç yoksa "bos" durumu görünüyor.
